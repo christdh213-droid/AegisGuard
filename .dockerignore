@@ -1,0 +1,14 @@
+.git
+.venv
+.tmp
+secrets
+__pycache__
+.pytest_cache
+.hypothesis
+docs
+tests
+.env
+*.key
+*.pem
+*.sqlite*
+state

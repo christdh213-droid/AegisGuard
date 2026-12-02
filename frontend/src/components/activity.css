@@ -1,0 +1,30 @@
+.activity-page { display: grid; gap: 22px; }
+.activity-page .page-intro { margin: 0; }
+.activity-page p { color: #334155; line-height: 1.6; margin: 0; font-size: 15px; }
+.activity-page h2 { font-size: 22px; margin: 0 0 8px; letter-spacing: -.3px; }
+.activity-page h3 { font-size: 17px; margin: 18px 0 8px; }
+.records-check, .tamper-panel, .evidence-panel, .activity-log { padding: 24px; display: grid; gap: 14px; min-width: 0; }
+.records-check:focus { outline: 3px solid #0F172A; outline-offset: 3px; }
+.diagnostic-note { display: flex; align-items: center; gap: 10px; font-weight: 650; color: #B91C1C !important; }
+.tamper-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.tamper-head > div { flex: 1 1 260px; min-width: 0; }
+.freshness { padding: 12px 16px; border-radius: 10px; font-weight: 650; border: 1px solid #CBD5E1; background: #F1F5F9; }
+.freshness.older_code, .freshness.unknown { background: #FFFBEB; border-color: #D97706; color: #78350F !important; }
+.containment-line { font-size: 19px !important; color: #0F172A !important; font-weight: 600; }
+.not-stopped { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 15px; }
+.evidence-chart { width: 100%; min-width: 0; max-width: 760px; }
+.evidence-table, .log-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.evidence-table caption { text-align: left; font-weight: 650; padding: 8px 0; color: #0F172A; }
+.evidence-table th, .evidence-table td, .log-table th, .log-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
+.evidence-table thead th, .log-table thead th { color: #334155; font-size: 14px; background: #F8FAFC; }
+.log-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.log-head h2 { margin: 0; }
+.log-filters { display: flex; flex-wrap: wrap; gap: 6px; background: #F2F4FA; border: 1px solid #D7DBEB; border-radius: 10px; padding: 4px; }
+.log-filters button[aria-pressed=true] { background: #4F46E5; color: #FFF; }
+.log-pages { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.log-pages > span { margin-right: auto; font-size: 15px; }
+.log-table-wrap, .activity-log { overflow-wrap: anywhere; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.stage-contrast .activity-page p { color: #1E293B; }
+.stage-contrast .records-check, .stage-contrast .tamper-panel, .stage-contrast .evidence-panel, .stage-contrast .activity-log { background: #FFF; border-color: #94A3B8; }
+@media (max-width: 680px) { .evidence-table, .log-table { display: block; overflow-x: auto; } }

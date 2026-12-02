@@ -1,0 +1,4 @@
+* text=auto
+# The policy hash is computed over exact bytes, so these must never be converted to CRLF.
+policies/** text eol=lf
+*.png binary

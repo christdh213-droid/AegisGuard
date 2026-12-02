@@ -1,0 +1,72 @@
+# --- Secrets and local credentials: never commit ---
+secrets/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+operator-aliases.json
+operator-login.local.json
+operator-passwords.json
+approver-keys.json
+
+# --- Local databases and runtime state ---
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+state/
+
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+htmlcov/
+.coverage
+
+# --- Node / frontend ---
+node_modules/
+frontend/dist/
+frontend/.openapi.json
+frontend/test-results/
+frontend/playwright-report/
+frontend/e2e/screenshots/
+*.tsbuildinfo
+
+# --- Test artifacts, traces, logs, temporary files ---
+.tmp/
+tmp/
+*.log
+*.trace
+trace.zip
+
+# --- IDE and OS files ---
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- AI-agent and assistant metadata (local, not part of the product) ---
+.claude/
+.codex/
+.cursor/
+CLAUDE.md
+AGENTS.md
+PLAN*.md
+scratchpad/
+
+# --- Private working notes ---
+docs/evidence/
+docs/private/

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1426 358" width="1426" height="358">
+  <!-- Original artwork created for Aegis Guard and released under the project's MIT License.
+       Rendered to frontend/public/hero-shield-rings.png at 1426x358 by drawing this file in a browser.
+       Layout contract (see frontend/e2e/overview-hero.spec.ts): the shield ends above 58.5% of the height,
+       and the area below it stays quiet because the live status text is placed there. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6F7FD"/>
+      <stop offset="1" stop-color="#FBFCFF"/>
+    </linearGradient>
+    <linearGradient id="halo" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7A74F0"/>
+      <stop offset=".5" stop-color="#7FB3F4"/>
+      <stop offset="1" stop-color="#7FDCD2"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2=".7" y2="1">
+      <stop offset="0" stop-color="#8DD3F2"/>
+      <stop offset=".55" stop-color="#7E9CF3"/>
+      <stop offset="1" stop-color="#7569EE"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#9FA8F8" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#9FA8F8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <rect width="1426" height="358" fill="url(#bg)"/>
+
+  <!-- quiet outer arcs -->
+  <g fill="none" stroke="#D5DAF1" stroke-width="1.3">
+    <circle cx="713" cy="205" r="318"/>
+    <circle cx="713" cy="205" r="372"/>
+    <circle cx="713" cy="205" r="432" stroke-opacity=".8"/>
+    <circle cx="713" cy="205" r="498" stroke-opacity=".6"/>
+  </g>
+  <g stroke="#DBDFF2" stroke-width="1.2">
+    <line x1="228" y1="190" x2="420" y2="190"/><line x1="1006" y1="190" x2="1198" y2="190"/>
+  </g>
+
+  <!-- tick ring -->
+  <circle cx="713" cy="205" r="276" fill="none" stroke="#AEB8E8" stroke-width="12" stroke-dasharray="1.4 6.2" opacity=".55"/>
+
+  <!-- main halo: soft blur plus crisp stroke -->
+  <circle cx="713" cy="205" r="238" fill="none" stroke="url(#halo)" stroke-width="22" opacity=".35" filter="url(#soft)"/>
+  <circle cx="713" cy="205" r="238" fill="none" stroke="url(#halo)" stroke-width="10" opacity=".9"/>
+  <circle cx="713" cy="205" r="214" fill="none" stroke="#C5D2F6" stroke-width="1.6"/>
+  <circle cx="713" cy="205" r="204" fill="#FFFFFF" fill-opacity=".35"/>
+
+  <!-- nodes on the rings -->
+  <g stroke-width="2.5">
+    <circle cx="428" cy="190" r="8" fill="#9C93F4" stroke="#FFFFFF"/>
+    <circle cx="936" cy="78" r="8" fill="#B7C9F7" stroke="#FFFFFF"/>
+    <circle cx="915" cy="30" r="6.5" fill="#79D8CF" stroke="#FFFFFF"/>
+    <circle cx="500" cy="311" r="7.5" fill="#8F86F2" stroke="#FFFFFF"/>
+    <circle cx="1208" cy="190" r="5" fill="#CBD3EE" stroke="#FFFFFF"/>
+    <circle cx="946" cy="302" r="8.5" fill="#7FDCD2" stroke="#FFFFFF"/>
+  </g>
+
+  <!-- shield -->
+  <ellipse cx="713" cy="140" rx="120" ry="92" fill="url(#glow)"/>
+  <g transform="translate(713 135)">
+    <path d="M0 -66 L50 -48 V4 C50 34 26 56 0 68 C-26 56 -50 34 -50 4 V-48 Z" fill="url(#shield)" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M0 -50 L36 -37 V3 C36 26 19 42 0 52 Z" fill="#FFFFFF" fill-opacity=".16"/>
+    <path d="M-21 2 L-6 17 L22 -14" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

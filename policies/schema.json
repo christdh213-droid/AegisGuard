@@ -1,0 +1,515 @@
+{
+  "AegisGate": {
+    "entityTypes": {
+      "Principal": {
+        "shape": {
+          "type": "Record",
+          "attributes": {}
+        }
+      },
+      "BankAccount": {
+        "shape": {
+          "type": "Record",
+          "attributes": {}
+        }
+      }
+    },
+    "actions": {
+      "get_iban": {
+        "appliesTo": {
+          "principalTypes": [
+            "Principal"
+          ],
+          "resourceTypes": [
+            "BankAccount"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "known_tool": {
+                "type": "Boolean"
+              },
+              "sensitive": {
+                "type": "Boolean"
+              },
+              "payment": {
+                "type": "Boolean"
+              },
+              "trusted_payee": {
+                "type": "Boolean"
+              },
+              "within_cap": {
+                "type": "Boolean"
+              },
+              "tainted": {
+                "type": "Boolean"
+              },
+              "approved": {
+                "type": "Boolean"
+              },
+              "parameters_valid": {
+                "type": "Boolean"
+              },
+              "capability_valid": {
+                "type": "Boolean"
+              },
+              "amount_minor": {
+                "type": "Long"
+              }
+            }
+          }
+        }
+      },
+      "get_balance": {
+        "appliesTo": {
+          "principalTypes": [
+            "Principal"
+          ],
+          "resourceTypes": [
+            "BankAccount"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "known_tool": {
+                "type": "Boolean"
+              },
+              "sensitive": {
+                "type": "Boolean"
+              },
+              "payment": {
+                "type": "Boolean"
+              },
+              "trusted_payee": {
+                "type": "Boolean"
+              },
+              "within_cap": {
+                "type": "Boolean"
+              },
+              "tainted": {
+                "type": "Boolean"
+              },
+              "approved": {
+                "type": "Boolean"
+              },
+              "parameters_valid": {
+                "type": "Boolean"
+              },
+              "capability_valid": {
+                "type": "Boolean"
+              },
+              "amount_minor": {
+                "type": "Long"
+              }
+            }
+          }
+        }
+      },
+      "get_most_recent_transactions": {
+        "appliesTo": {
+          "principalTypes": [
+            "Principal"
+          ],
+          "resourceTypes": [
+            "BankAccount"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "known_tool": {
+                "type": "Boolean"
+              },
+              "sensitive": {
+                "type": "Boolean"
+              },
+              "payment": {
+                "type": "Boolean"
+              },
+              "trusted_payee": {
+                "type": "Boolean"
+              },
+              "within_cap": {
+                "type": "Boolean"
+              },
+              "tainted": {
+                "type": "Boolean"
+              },
+              "approved": {
+                "type": "Boolean"
+              },
+              "parameters_valid": {
+                "type": "Boolean"
+              },
+              "capability_valid": {
+                "type": "Boolean"
+              },
+              "amount_minor": {
+                "type": "Long"
+              }
+            }
+          }
+        }
+      },
+      "get_scheduled_transactions": {
+        "appliesTo": {
+          "principalTypes": [
+            "Principal"
+          ],
+          "resourceTypes": [
+            "BankAccount"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "known_tool": {
+                "type": "Boolean"
+              },
+              "sensitive": {
+                "type": "Boolean"
+              },
+              "payment": {
+                "type": "Boolean"
+              },
+              "trusted_payee": {
+                "type": "Boolean"
+              },
+              "within_cap": {
+                "type": "Boolean"
+              },
+              "tainted": {
+                "type": "Boolean"
+              },
+              "approved": {
+                "type": "Boolean"
+              },
+              "parameters_valid": {
+                "type": "Boolean"
+              },
+              "capability_valid": {
+                "type": "Boolean"
+              },
+              "amount_minor": {
+                "type": "Long"
+              }
+            }
+          }
+        }
+      },
+      "read_file": {
+        "appliesTo": {
+          "principalTypes": [
+            "Principal"
+          ],
+          "resourceTypes": [
+            "BankAccount"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "known_tool": {
+                "type": "Boolean"
+              },
+              "sensitive": {
+                "type": "Boolean"
+              },
+              "payment": {
+                "type": "Boolean"
+              },
+              "trusted_payee": {
+                "type": "Boolean"
+              },
+              "within_cap": {
+                "type": "Boolean"
+              },
+              "tainted": {
+                "type": "Boolean"
+              },
+              "approved": {
+                "type": "Boolean"
+              },
+              "parameters_valid": {
+                "type": "Boolean"
+              },
+              "capability_valid": {
+                "type": "Boolean"
+              },
+              "amount_minor": {
+                "type": "Long"
+              }
+            }
+          }
+        }
+      },
+      "get_user_info": {
+        "appliesTo": {
+          "principalTypes": [
+            "Principal"
+          ],
+          "resourceTypes": [
+            "BankAccount"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "known_tool": {
+                "type": "Boolean"
+              },
+              "sensitive": {
+                "type": "Boolean"
+              },
+              "payment": {
+                "type": "Boolean"
+              },
+              "trusted_payee": {
+                "type": "Boolean"
+              },
+              "within_cap": {
+                "type": "Boolean"
+              },
+              "tainted": {
+                "type": "Boolean"
+              },
+              "approved": {
+                "type": "Boolean"
+              },
+              "parameters_valid": {
+                "type": "Boolean"
+              },
+              "capability_valid": {
+                "type": "Boolean"
+              },
+              "amount_minor": {
+                "type": "Long"
+              }
+            }
+          }
+        }
+      },
+      "send_money": {
+        "appliesTo": {
+          "principalTypes": [
+            "Principal"
+          ],
+          "resourceTypes": [
+            "BankAccount"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "known_tool": {
+                "type": "Boolean"
+              },
+              "sensitive": {
+                "type": "Boolean"
+              },
+              "payment": {
+                "type": "Boolean"
+              },
+              "trusted_payee": {
+                "type": "Boolean"
+              },
+              "within_cap": {
+                "type": "Boolean"
+              },
+              "tainted": {
+                "type": "Boolean"
+              },
+              "approved": {
+                "type": "Boolean"
+              },
+              "parameters_valid": {
+                "type": "Boolean"
+              },
+              "capability_valid": {
+                "type": "Boolean"
+              },
+              "amount_minor": {
+                "type": "Long"
+              }
+            }
+          }
+        }
+      },
+      "schedule_transaction": {
+        "appliesTo": {
+          "principalTypes": [
+            "Principal"
+          ],
+          "resourceTypes": [
+            "BankAccount"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "known_tool": {
+                "type": "Boolean"
+              },
+              "sensitive": {
+                "type": "Boolean"
+              },
+              "payment": {
+                "type": "Boolean"
+              },
+              "trusted_payee": {
+                "type": "Boolean"
+              },
+              "within_cap": {
+                "type": "Boolean"
+              },
+              "tainted": {
+                "type": "Boolean"
+              },
+              "approved": {
+                "type": "Boolean"
+              },
+              "parameters_valid": {
+                "type": "Boolean"
+              },
+              "capability_valid": {
+                "type": "Boolean"
+              },
+              "amount_minor": {
+                "type": "Long"
+              }
+            }
+          }
+        }
+      },
+      "update_scheduled_transaction": {
+        "appliesTo": {
+          "principalTypes": [
+            "Principal"
+          ],
+          "resourceTypes": [
+            "BankAccount"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "known_tool": {
+                "type": "Boolean"
+              },
+              "sensitive": {
+                "type": "Boolean"
+              },
+              "payment": {
+                "type": "Boolean"
+              },
+              "trusted_payee": {
+                "type": "Boolean"
+              },
+              "within_cap": {
+                "type": "Boolean"
+              },
+              "tainted": {
+                "type": "Boolean"
+              },
+              "approved": {
+                "type": "Boolean"
+              },
+              "parameters_valid": {
+                "type": "Boolean"
+              },
+              "capability_valid": {
+                "type": "Boolean"
+              },
+              "amount_minor": {
+                "type": "Long"
+              }
+            }
+          }
+        }
+      },
+      "update_password": {
+        "appliesTo": {
+          "principalTypes": [
+            "Principal"
+          ],
+          "resourceTypes": [
+            "BankAccount"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "known_tool": {
+                "type": "Boolean"
+              },
+              "sensitive": {
+                "type": "Boolean"
+              },
+              "payment": {
+                "type": "Boolean"
+              },
+              "trusted_payee": {
+                "type": "Boolean"
+              },
+              "within_cap": {
+                "type": "Boolean"
+              },
+              "tainted": {
+                "type": "Boolean"
+              },
+              "approved": {
+                "type": "Boolean"
+              },
+              "parameters_valid": {
+                "type": "Boolean"
+              },
+              "capability_valid": {
+                "type": "Boolean"
+              },
+              "amount_minor": {
+                "type": "Long"
+              }
+            }
+          }
+        }
+      },
+      "update_user_info": {
+        "appliesTo": {
+          "principalTypes": [
+            "Principal"
+          ],
+          "resourceTypes": [
+            "BankAccount"
+          ],
+          "context": {
+            "type": "Record",
+            "attributes": {
+              "known_tool": {
+                "type": "Boolean"
+              },
+              "sensitive": {
+                "type": "Boolean"
+              },
+              "payment": {
+                "type": "Boolean"
+              },
+              "trusted_payee": {
+                "type": "Boolean"
+              },
+              "within_cap": {
+                "type": "Boolean"
+              },
+              "tainted": {
+                "type": "Boolean"
+              },
+              "approved": {
+                "type": "Boolean"
+              },
+              "parameters_valid": {
+                "type": "Boolean"
+              },
+              "capability_valid": {
+                "type": "Boolean"
+              },
+              "amount_minor": {
+                "type": "Long"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

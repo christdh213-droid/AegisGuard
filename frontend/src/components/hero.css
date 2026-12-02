@@ -1,0 +1,76 @@
+[data-copy-mode] .hero-card { height: auto; display: flex; flex-direction: column; gap: 16px; padding: 18px 25px 22px; }
+[data-copy-mode] .hero-stage { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
+.hero-photo { display: none; }
+.hero-art { display: block; width: 100%; max-width: 620px; height: clamp(190px, 28vh, 300px); }
+[data-copy-mode] .hero-stage .hero-state { margin-top: 8px; }
+[data-copy-mode] .hero-stage .hero-health { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: .35em; max-width: 100%; margin: 12px 0 0; line-height: 1.5; background: #FFF; border: 1px solid #E2E8F0; border-radius: 30px; padding: 6px 16px; }
+.hero-health > span { white-space: nowrap; }
+[data-copy-mode] .hero-card .hero-well { position: static; margin: 0; }
+
+.hero-art .glow-core { stop-color: #C7D2FE; stop-opacity: .55; }
+.hero-art .glow-mid { stop-color: #BAE6FD; stop-opacity: .26; }
+.hero-art .glow-edge { stop-color: #EDE9FE; stop-opacity: 0; }
+.hero-art .ring-ticks { stroke: #C7D2FE; stroke-width: 7; stroke-dasharray: 1 6.43; }
+.hero-art .ring-lavender { stroke: #C4B5FD; stroke-width: 1.5; }
+.hero-art .ring-blue { stroke: #93C5FD; stroke-width: 2; }
+.hero-art .ring-cyan { stroke: #A5F3FC; stroke-width: 6; }
+.hero-art .arc-lavender { stroke: #C4B5FD; stroke-width: 6; stroke-linecap: round; opacity: .75; }
+.hero-art .arc-cyan { stroke: #93C5FD; stroke-width: 3; stroke-linecap: round; }
+.hero-art .ring-rail { stroke: #DBE1FB; stroke-width: 1.2; }
+.hero-art .medallion { fill: rgba(255, 255, 255, .82); stroke: #FFFFFF; stroke-width: 3; }
+.hero-art .medallion-rim { fill: none; stroke: #E0E7FF; stroke-width: 1.5; }
+.hero-art .dot-cyan { color: #67D8EA; }
+.hero-art .dot-blue { color: #78AEF8; }
+.hero-art .dot-lavender { color: #A78BFA; }
+.hero-art .dot-halo { fill: currentColor; opacity: .55; }
+.hero-art .dot-core { fill: currentColor; stroke: #FFFFFF; stroke-width: 2; }
+.hero-art .shield-from { stop-color: #BDD7FF; }
+.hero-art .shield-to { stop-color: #85A5F8; }
+.hero-art .shield-body { stroke: #E4EEFF; stroke-width: 3; stroke-linejoin: round; }
+.hero-art .shield-bevel { fill: none; stroke: rgba(255, 255, 255, .62); stroke-width: 2.5; stroke-linejoin: round; }
+.hero-art .shield-glyph { fill: none; stroke: #FFFFFF; stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Non-secure states change colour as well as glyph. */
+.hero-art.tone-review .shield-from { stop-color: #FDE3AE; }
+.hero-art.tone-review .shield-to { stop-color: #D98E1F; }
+.hero-art.tone-danger .shield-from { stop-color: #F9B8C0; }
+.hero-art.tone-danger .shield-to { stop-color: #D4475A; }
+.hero-art.tone-offline .shield-from { stop-color: #CBD5E1; }
+.hero-art.tone-offline .shield-to { stop-color: #7C8CA3; }
+.hero-art.tone-offline .hero-rings, .hero-art.tone-offline .hero-dots { filter: grayscale(1); opacity: .6; }
+
+/* Stage Contrast: a deeper shield keeps the white glyph above 3:1, with stronger ring lines. */
+.stage-contrast .hero-art .shield-from { stop-color: #4263C7; }
+.stage-contrast .hero-art .shield-to { stop-color: #243B8F; }
+.stage-contrast .hero-art .shield-body { stroke: #172554; }
+.stage-contrast .hero-art.tone-review .shield-from { stop-color: #A35A07; }
+.stage-contrast .hero-art.tone-review .shield-to { stop-color: #78350F; }
+.stage-contrast .hero-art.tone-danger .shield-from { stop-color: #B91C1C; }
+.stage-contrast .hero-art.tone-danger .shield-to { stop-color: #7F1D1D; }
+.stage-contrast .hero-art.tone-offline .shield-from { stop-color: #475569; }
+.stage-contrast .hero-art.tone-offline .shield-to { stop-color: #1E293B; }
+.stage-contrast .hero-art .ring-ticks, .stage-contrast .hero-art .ring-lavender { stroke: #8B7BE0; }
+.stage-contrast .hero-art .ring-blue, .stage-contrast .hero-art .arc-cyan { stroke: #3B73C9; }
+.stage-contrast .hero-art .ring-cyan { stroke: #38A9C0; }
+.stage-contrast .hero-art .medallion { fill: #FFFFFF; stroke: #94A3B8; stroke-width: 1.5; }
+
+/* Secure state, default mode: the supplied artwork carries the shield and rings; live text sits in its lower centre.
+   The artwork has a checkmark, so other states and Stage Contrast keep the vector shield instead. */
+[data-copy-mode] .app-shell:not(.stage-contrast) .hero-card:has(.has-photo) { background: #F9FAFD; padding-top: 0; gap: 10px; }
+.app-shell:not(.stage-contrast) .hero-stage.has-photo { position: relative; display: block; align-self: stretch; margin: 0 -25px; aspect-ratio: 1426 / 358; min-height: 236px; }
+.app-shell:not(.stage-contrast) .has-photo .hero-art { display: none; }
+.app-shell:not(.stage-contrast) .has-photo .hero-photo { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; user-select: none; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, #000 82%, transparent); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, #000 82%, transparent); mask-composite: intersect; }
+[data-copy-mode] .app-shell:not(.stage-contrast) .hero-stage.has-photo .hero-state { position: absolute; left: 1.2%; right: 0; top: 68.7%; transform: translateY(-50%); margin: 0; display: flex; justify-content: center; align-items: center; gap: 13px; line-height: 1.2; font-size: clamp(22px, 1.9vw, 30px); }
+.app-shell:not(.stage-contrast) .has-photo .hero-state::before { content: ''; width: 11px; height: 11px; flex-shrink: 0; border-radius: 50%; background: #6D72F6; box-shadow: 0 0 0 5px rgba(129, 140, 248, .22); }
+[data-copy-mode] .app-shell:not(.stage-contrast) .hero-stage.has-photo .hero-health { position: absolute; left: 50.6%; top: 83%; transform: translate(-50%, -50%); width: max-content; max-width: calc(100% - 24px); margin: 0; background: rgba(255, 255, 255, .92); box-shadow: 0 3px 10px rgba(99, 102, 241, .12); }
+.app-shell:not(.stage-contrast) .has-photo .hero-health::before { content: ''; width: 7px; height: 7px; margin-right: 5px; flex-shrink: 0; border-radius: 50%; background: #A5A0F5; }
+
+/* Narrow screens: the pill may need two lines, so the text flows under the shield instead of sitting at fixed heights. */
+@media (max-width: 680px) {
+  .app-shell:not(.stage-contrast) .hero-stage.has-photo { display: flex; flex-direction: column; align-items: center; aspect-ratio: auto; min-height: 236px; padding: 150px 12px 8px; }
+  .app-shell:not(.stage-contrast) .has-photo .hero-photo { bottom: auto; height: 236px; }
+  [data-copy-mode] .app-shell:not(.stage-contrast) .hero-stage.has-photo .hero-state { position: relative; top: auto; left: auto; right: auto; transform: none; }
+  [data-copy-mode] .app-shell:not(.stage-contrast) .hero-stage.has-photo .hero-health { position: relative; top: auto; left: auto; transform: none; width: auto; max-width: 100%; margin-top: 12px; }
+}

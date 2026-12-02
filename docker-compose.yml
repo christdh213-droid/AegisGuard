@@ -1,0 +1,55 @@
+services:
+  backend:
+    build: .
+    command: ["uvicorn", "backend.app:from_env", "--factory", "--host", "0.0.0.0", "--port", "8001", "--workers", "1"]
+    environment:
+      AEGIS_BACKEND_PUBLIC_KEY_FILE: /run/secrets/backend_public
+      AEGIS_NONCE_DATABASE: /data/nonces.sqlite3
+      AEGIS_STRICT_BACKEND: "1"
+    secrets: [backend_public]
+    volumes: [nonce_state:/data]
+    networks: [bank_internal]
+    # No host ports: backend is reachable only on the internal network.
+  gateway:
+    build: .
+    command: ["uvicorn", "gateway.app:from_env", "--factory", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+    environment:
+      AEGIS_BACKEND_URL: http://backend:8001
+      AEGIS_GATEWAY_PRIVATE_KEY_FILE: /run/secrets/gateway_private
+      AEGIS_HARNESS_SECRET_FILE: /run/secrets/harness_secret
+      AEGIS_BISCUIT_PUBLIC_KEY_FILE: /run/secrets/biscuit_public
+      AEGIS_AUDIT_PRIVATE_KEY_FILE: /run/secrets/audit_private
+      AEGIS_APPROVER_KEYS_FILE: /run/secrets/approver_keys
+      AEGIS_GATEWAY_STATE_DATABASE: /data/gateway.sqlite3
+      AEGIS_APPROVAL_DATABASE: /data/approvals.sqlite3
+      AEGIS_AUDIT_DATABASE: /data/audit.sqlite3
+      LAYER_CANONICAL: "1"
+      LAYER_BISCUIT: "1"
+      LAYER_CEDAR: "1"
+      LAYER_TAINT_APPROVAL: "1"
+      LAYER_AUDIT: "1"
+    secrets: [gateway_private, harness_secret, biscuit_public, audit_private, approver_keys]
+    volumes: [gateway_state:/data]
+    networks: [bank_internal, edge]
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on: [backend]
+networks:
+  bank_internal:
+    internal: true
+  edge: {}
+volumes:
+  nonce_state: {}
+  gateway_state: {}
+secrets:
+  backend_public:
+    file: ./secrets/backend-public.key
+  gateway_private:
+    file: ./secrets/gateway-private.key
+  harness_secret:
+    file: ./secrets/harness-secret.key
+  biscuit_public:
+    file: ./secrets/biscuit-public.key
+  audit_private:
+    file: ./secrets/audit-private.key
+  approver_keys:
+    file: ./secrets/approver-keys.json
