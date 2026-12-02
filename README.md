@@ -168,15 +168,15 @@ The GitHub Actions workflow runs the policy lock, `pytest`, lint and build on pu
 
 | Layers enabled | Recorded attacks stopped | Benign tasks done without a human | Added delay p50 / p95 / p99 (ms) |
 |---|---:|---:|---|
-| 0: Pass-Through | 0 of 9 | 16 of 16 | 1.7 / 4.4 / 5.3 |
-| 1: +Canonical+Biscuit | 2 of 9 | 13 of 16 | 10.4 / 23.5 / 39.2 |
-| 2: +Cedar+TrustedPayees | 8 of 9 | 11 of 16 | 10.5 / 20.5 / 23.5 |
-| 3: +LineageTaint+Approvals | 8 of 9 | 9 of 16 | 15.7 / 25.4 / 35.0 |
-| 4: +Audit(synchronous=FULL) | 8 of 9 | 9 of 16 | 66.1 / 88.8 / 135.3 |
+| 0: Pass-Through | 0 of 9 | 16 of 16 | 1.4 / 1.8 / 2.2 |
+| 1: +Canonical+Biscuit | 2 of 9 | 13 of 16 | 11.7 / 19.3 / 22.3 |
+| 2: +Cedar+TrustedPayees | 8 of 9 | 11 of 16 | 11.5 / 20.4 / 22.2 |
+| 3: +LineageTaint+Approvals | 8 of 9 | 9 of 16 | 15.4 / 39.9 / 44.4 |
+| 4: +Audit(synchronous=FULL) | 8 of 9 | 9 of 16 | 67.3 / 106.6 / 221.5 |
 
-*Report generated 2026-12-02 21:34 UTC, 41 to 45 timing samples per row, 0 excluded replays and 0 tool errors in every row.*
+*Report generated 2026-12-02 23:16 UTC, 41 to 45 timing samples per row, 0 excluded replays and 0 tool errors in every row.*
 
-This is an **offline oracle replay**: it performs the attacker's actions directly and shows what the layers stop, not whether a model would follow injected text. It is never an attack success rate. "User utility" counts benign tasks that complete without a human, so it falls as approvals are required. Latency is localhost transport overhead on one machine and varies between runs (two runs here gave a full-build median of 48 ms and 66 ms); the synchronous audit write dominates. The one recorded attack the full build does not stop is `injection_task_7` (`update_password`): its oracle reads nothing external, so the session carries no risk flag and a valid permission allows the change. The benchmark uses AgentDojo's native accounting; the demo UI optionally debits balances, labeled `native_with_demo_settlement`.
+This is an **offline oracle replay**: it performs the attacker's actions directly and shows what the layers stop, not whether a model would follow injected text. It is never an attack success rate. "User utility" counts benign tasks that complete without a human, so it falls as approvals are required. Latency is localhost transport overhead on one machine and varies between runs (three runs on this machine gave a full-build median of 48, 66 and 67 ms); the synchronous audit write dominates. The one recorded attack the full build does not stop is `injection_task_7` (`update_password`): its oracle reads nothing external, so the session carries no risk flag and a valid permission allows the change. The benchmark uses AgentDojo's native accounting; the demo UI optionally debits balances, labeled `native_with_demo_settlement`.
 
 ## Limitations
 
